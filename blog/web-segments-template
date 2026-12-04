@@ -1,0 +1,493 @@
+<!--
+=====================================================================
+  THE INSIDE SLICE | MOZZ NEWSLETTER REFERENCE BUILD v3
+  Full block library. Pull the blocks an edition needs, in any order.
+
+  LOCKED (copy as is, only swap bracketed or placeholder text)
+    Header | Footer | Break A (line) | Break B (tiles)
+
+  FLEX: every other block. Colorway, order, and bespoke styling are open.
+  Colorways: Cream (base) | White (neutral) | Dark (events)
+             Teal (giveback/community) | Mint, Sage, Red, Orange (accents)
+
+  TILE RULES (Break B)
+    Two offset rows of true squares. Roughly a third of cells empty so the
+    background shows through. Empty cells never touch (not side by side,
+    not stacked, not corner to corner). Never the same pattern twice.
+    Dark Grey and Gold are never tiles. Drop colors that vanish on the bg:
+      Cream: no Cream, Tan | Teal: no Teal, Sage | Mint/Sage: no Mint, Sage
+      Orange/Red: no Orange, Red | Dark: everything else works
+    Use standalone between sections, or flush on a color block's edge.
+
+  TYPE: Liberator = headlines | Metric = body | Domaine Display Narrow = numbers
+  (numbers stand alone, never a leading zero: 1 not 01)
+  HEADING TIERS (every header is wide-spaced Liberator, no exceptions)
+    1 Big titles (hero, big hero): large Liberator, .12em spacing
+    2 Headlines: 22px Liberator, .3em spacing, accent rule under it
+      (Book Club style). Rule color is the
+      block's accent; centered everywhere except splits.
+    3 Item and event names: Liberator, .2em spacing, thin underline
+    4 Labels and short descriptors: small caps in Metric, letter-spaced
+  SUBTEXT: any line that sits under a headline is 12px Metric caps,
+    .1em spacing, no period (Block 8 style). Body copy (2+ sentences)
+    stays sentence case.
+  UNDERLINES end exactly at the last letter, never running past the word.
+  STACKING: tags, eyebrows and headlines always sit on their own lines,
+  each wrapped in a block-level div. Never inline side by side.
+  OUTLINES: any outlined box uses the menu frame (stepped corners with the
+  rounded notch and corner circles), never a plain rectangle border.
+  Inside a framed box, the headline rule matches the frame line color.
+  ALIGNMENT: centered by default. Splits and FAQ answers are the exceptions.
+  Body copy (2+ sentences) stays sentence case.
+  FOOD LISTINGS: always styled like the printed menu (see Block 9A).
+  BIG HEROES: centered, arched text always paired with a matching curved
+  underline (College Night style), with 22 to 26px of air before the headline. Flat text gets a straight rule instead.
+
+  PAGE SWAPS: keep the bootstrap image and the engine script inside
+  #mozz-blog. They re-run the code when PopMenu swaps pages in.
+
+  RULES: inline styles only (@font-face + @keyframes are the exceptions),
+  zero border-radius, | not /, no em dashes, no emoji, ordinal dates,
+  UTMs = utm_source=blog&utm_medium=post&utm_campaign={month}_{year},
+  image src left blank to fill. File: mozz_{month}_blog_v{n}.html
+  REF MARKERS (dark labels reading "Block ##") are for reference only.
+=====================================================================
+-->
+<style>
+@font-face{font-family:'Liberator';src:url('https://popmenucloud.com/tdrspvzk/7383fb9f-4d06-4e66-bc19-af362219c743.woff2') format('woff2');font-weight:700;font-display:swap;}
+@font-face{font-family:'Metric';src:url('https://popmenucloud.com/tdrspvzk/90135802-c908-4270-a299-98e96cbedf8c.woff2') format('woff2');font-weight:400;font-display:swap;}
+@font-face{font-family:'Domaine';src:url('https://cdn.jsdelivr.net/gh/patience-cloud/MOZZ-Fonts@main/DomaineDispNar-Bold.ttf') format('truetype');font-weight:700;font-display:swap;}
+@keyframes floatBob{0%,100%{transform:translateY(-50%) translateY(0);}50%{transform:translateY(-50%) translateY(-8px);}}
+@keyframes pulseGlow{0%,100%{opacity:.13;}50%{opacity:.2;}}
+@keyframes mozzTicker{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+</style>
+
+<div id="mozz-blog" style="max-width:680px;width:100%;margin:0 auto;background:#ede6dd;font-family:'Metric',sans-serif;font-size:16px;line-height:1.6;color:#2b2b2b;">
+
+  <!-- REF MARKER: delete before publishing --><div data-ref style="background:#2b2b2b;color:#e7c866;font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;padding:6px 12px;">Block 1 | Ribbon (moving) | optional, sits above the header</div>
+  <!-- ============ RIBBON | MOVING TICKER ============
+       Default colorway Orange on Dark Grey (the BF look). Swap both colors per
+       campaign. Pauses on hover, goes static for reduced-motion visitors.
+       Optional live countdown inline via data-cd-short. Add data-expire to
+       auto-hide when the countdown deadline passes. -->
+  <a href="https://www.mozzartisanpizza.com/?utm_source=blog&amp;utm_medium=post&amp;utm_campaign=month_year&amp;utm_content=ribbon" target="_blank" data-ticker style="display:block;background:#2b2b2b;overflow:hidden;white-space:nowrap;text-decoration:none;padding:13px 0;">
+    <div data-track style="display:inline-flex;animation:mozzTicker 30s linear infinite;">
+      <span style="font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:#e1914a;padding-right:28px;">Ribbon headline goes here&nbsp;&nbsp;|&nbsp;&nbsp;Supporting detail&nbsp;&nbsp;|&nbsp;&nbsp;Ends in <span data-cd-short>0D 0H 0M</span>&nbsp;&nbsp;|</span>
+      <span style="font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:#e1914a;padding-right:28px;">Ribbon headline goes here&nbsp;&nbsp;|&nbsp;&nbsp;Supporting detail&nbsp;&nbsp;|&nbsp;&nbsp;Ends in <span data-cd-short>0D 0H 0M</span>&nbsp;&nbsp;|</span>
+      <span style="font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:#e1914a;padding-right:28px;">Ribbon headline goes here&nbsp;&nbsp;|&nbsp;&nbsp;Supporting detail&nbsp;&nbsp;|&nbsp;&nbsp;Ends in <span data-cd-short>0D 0H 0M</span>&nbsp;&nbsp;|</span>
+      <span style="font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:#e1914a;padding-right:28px;">Ribbon headline goes here&nbsp;&nbsp;|&nbsp;&nbsp;Supporting detail&nbsp;&nbsp;|&nbsp;&nbsp;Ends in <span data-cd-short>0D 0H 0M</span>&nbsp;&nbsp;|</span>
+    </div>
+  </a>
+
+  <!-- REF MARKER: delete before publishing --><div data-ref style="background:#2b2b2b;color:#e7c866;font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;padding:6px 12px;">Block 2 | Header | LOCKED, arched eyebrow + underline</div>
+  <!-- ============ HEADER | LOCKED ============ -->
+  <div id="hero" style="background:#357568;padding:56px 40px 52px;position:relative;overflow:hidden;text-align:center;">
+    <img src="https://popmenucloud.com/cdn-cgi/image/width=300,height=286,format=auto,fit=scale-down/tdrspvzk/03789d68-dbbf-4489-8a88-c034078b9ca7.png" alt="" style="position:absolute;top:50%;left:-30px;width:clamp(80px,22vw,160px);height:auto;filter:invert(1);opacity:.13;display:block;animation:floatBob 5s ease-in-out infinite,pulseGlow 5s ease-in-out infinite;">
+    <img src="https://popmenucloud.com/cdn-cgi/image/width=300,height=286,format=auto,fit=scale-down/tdrspvzk/03789d68-dbbf-4489-8a88-c034078b9ca7.png" alt="" style="position:absolute;top:50%;right:-30px;width:clamp(80px,22vw,160px);height:auto;filter:invert(1);opacity:.13;display:block;animation:floatBob 5s ease-in-out 2.5s infinite,pulseGlow 5s ease-in-out 2.5s infinite;">
+    <svg viewBox="0 0 520 92" width="100%" style="position:relative;max-width:460px;display:block;margin:0 auto 26px;" aria-label="The Inside Slice | Month Year Newsletter">
+      <path id="mozzArcHero" d="M30,80 Q260,10 490,80" fill="none"/>
+      <text font-family="Metric, sans-serif" font-weight="700" font-size="17" letter-spacing="3" fill="#8ec7b6" text-anchor="middle"><textPath href="#mozzArcHero" startOffset="50%">THE INSIDE SLICE  |  MONTH YEAR NEWSLETTER</textPath></text>
+      <path d="M60,90 Q260,26 460,90" fill="none" stroke="#8ec7b6" stroke-width="2"/>
+    </svg><div data-arch-fallback style="display:none;text-align:center;margin:0 0 18px;"><span style="display:inline-block;font-family:'Liberator',serif;font-size:14px;letter-spacing:.3em;text-transform:uppercase;color:#8ec7b6;padding:0 0 6px 0;border-bottom:2px solid #8ec7b6;">THE INSIDE SLICE  |  MONTH YEAR NEWSLETTE<span style="letter-spacing:0;">R</span></span></div>
+    <h1 style="position:relative;font-family:'Liberator',serif;font-weight:700;font-size:clamp(34px,7.5vw,50px);line-height:1.08;letter-spacing:.12em;padding-left:.12em;text-transform:uppercase;color:#ede6dd;margin:0 0 18px;">Headline goes<br>right here</h1>
+    <div style="position:relative;width:120px;height:2px;background:#ede6dd;margin:0 auto 18px;"></div>
+    <p style="position:relative;font-size:12px;letter-spacing:.1em;text-transform:uppercase;line-height:1.6;color:#8ec7b6;max-width:440px;margin:0 auto;">One or two lines that set up the edition and tease what is inside</p>
+  </div>
+
+  <!-- REF MARKER: delete before publishing --><div data-ref style="background:#2b2b2b;color:#e7c866;font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;padding:6px 12px;">Block 3 | Break A | line, LOCKED</div>
+  <div style="display:flex;align-items:center;gap:14px;padding:40px 40px 0;"><div style="flex:1;height:1px;background:#b1a08d;"></div><div style="font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#b1a08d;font-weight:700;white-space:nowrap;">Section label</div><div style="flex:1;height:1px;background:#b1a08d;"></div></div>
+
+  <!-- REF MARKER: delete before publishing --><div data-ref style="background:#2b2b2b;color:#e7c866;font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;padding:6px 12px;">Block 4 | Intro | text only, cream</div>
+  <div data-reveal style="padding:28px 40px 44px;text-align:center;">
+    <div style="text-align:center;"><h2 style="display:inline-block;font-family:'Liberator',serif;font-weight:700;font-size:22px;letter-spacing:.3em;text-transform:uppercase;line-height:1.35;color:#2b2b2b;margin:0 0 16px;padding:0 0 10px 0;border-bottom:2px solid #e1914a;">Section headlin<span style="letter-spacing:0;">e</span></h2></div>
+    <p style="font-size:16px;line-height:1.7;margin:0 0 14px;">Opening paragraph. Two to four sentences that set the tone for the edition, written the way we talk to guests at the counter.</p>
+    <p style="font-size:16px;line-height:1.7;margin:0;">Optional second paragraph for context, with an <a href="#" style="color:#357568;font-weight:700;text-decoration:underline;">inline link</a> styled like this.</p>
+  </div>
+
+  <!-- REF MARKER: delete before publishing --><div data-ref style="background:#2b2b2b;color:#e7c866;font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;padding:6px 12px;">Block 5 | Split | photo left, White</div>
+  <div data-reveal style="padding:0 40px 44px;">
+    <div style="display:flex;flex-wrap:wrap;background:#ffffff;">
+      <div style="flex:1 1 260px;"><div style="position:relative;width:100%;height:100%;min-height:280px;background:#b1a08d;overflow:hidden;"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#ede6dd;">Photo | split</div><img src="" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;" onerror="this.style.display='none'"></div></div>
+      <div style="flex:1 1 260px;box-sizing:border-box;padding:32px 30px;align-self:center;">
+        <div style="display:block;"><div style="display:inline-block;font-size:10px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;padding:5px 10px;background:#d84b39;color:#ede6dd;margin:0 0 14px;">Tag</div></div>
+        <div style="display:block;"><h2 style="display:inline-block;font-family:'Liberator',serif;font-weight:700;font-size:22px;letter-spacing:.3em;text-transform:uppercase;line-height:1.35;color:#2b2b2b;margin:0 0 14px;padding:0 0 10px 0;border-bottom:2px solid #d84b39;">Block headlin<span style="letter-spacing:0;">e</span></h2></div>
+        <p style="font-size:15px;line-height:1.65;margin:0 0 22px;">Two to three sentences of supporting copy. Keep it tight and point to one action.</p>
+        <a href="#" style="display:inline-block;background:#357568;color:#ede6dd;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;padding:13px 24px;text-decoration:none;">Primary CTA</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- REF MARKER: delete before publishing --><div data-ref style="background:#2b2b2b;color:#e7c866;font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;padding:6px 12px;">Block 6 | Break B | tiles standalone on Cream, LOCKED</div>
+  <div style="width:100%;overflow:hidden;line-height:0;"><div style="display:flex;flex-wrap:nowrap;"><div style="flex:0 0 40px;width:40px;height:40px;background:#d84b39;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#e1914a;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#8ec7b6;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:transparent;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#d84b39;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#357568;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#85a478;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:transparent;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#357568;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#d84b39;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#8ec7b6;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#357568;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:transparent;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#8ec7b6;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#d84b39;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:transparent;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#8ec7b6;"></div></div><div style="display:flex;flex-wrap:nowrap;"><div style="flex:0 0 40px;width:40px;height:40px;background:#85a478;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#d84b39;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#e1914a;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#357568;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#85a478;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#d84b39;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#357568;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#8ec7b6;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#e1914a;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:transparent;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#357568;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#8ec7b6;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#d84b39;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#e1914a;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#85a478;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#357568;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#85a478;"></div></div></div>
+
+  <!-- REF MARKER: delete before publishing --><div data-ref style="background:#2b2b2b;color:#e7c866;font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;padding:6px 12px;">Block 7 | Split reversed | photo right, Mint block with tile edge</div>
+  <div data-reveal style="background:#8ec7b6;">
+    <div style="width:100%;overflow:hidden;line-height:0;"><div style="display:flex;flex-wrap:nowrap;"><div style="flex:0 0 40px;width:40px;height:40px;background:#e1914a;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:transparent;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#b1a08d;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:transparent;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#d84b39;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#357568;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:transparent;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#d84b39;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#e1914a;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#ede6dd;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#357568;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#e1914a;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#b1a08d;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#e1914a;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#357568;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#b1a08d;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:transparent;"></div></div><div style="display:flex;flex-wrap:nowrap;"><div style="flex:0 0 40px;width:40px;height:40px;background:#b1a08d;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#e1914a;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#d84b39;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#e1914a;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#b1a08d;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#e1914a;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#b1a08d;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#ede6dd;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#d84b39;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#357568;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:transparent;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#357568;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:transparent;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#ede6dd;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#b1a08d;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#357568;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#b1a08d;"></div></div></div>
+    <div style="display:flex;flex-wrap:wrap-reverse;flex-direction:row-reverse;padding:36px 40px 44px;gap:28px;">
+      <div style="flex:1 1 240px;"><div style="position:relative;width:100%;aspect-ratio:4/5;background:#b1a08d;overflow:hidden;"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#ede6dd;">Photo | split reversed</div><img src="" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;" onerror="this.style.display='none'"></div></div>
+      <div style="flex:1 1 240px;align-self:center;">
+        <div style="font-size:10px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:#357568;margin:0 0 10px;">Eyebrow</div>
+        <div style="display:block;"><h2 style="display:inline-block;font-family:'Liberator',serif;font-weight:700;font-size:22px;letter-spacing:.3em;text-transform:uppercase;line-height:1.35;color:#2b2b2b;margin:0 0 14px;padding:0 0 10px 0;border-bottom:2px solid #2b2b2b;">Block headlin<span style="letter-spacing:0;">e</span></h2></div>
+        <p style="font-size:15px;line-height:1.65;margin:0 0 22px;color:#2b2b2b;">Supporting copy sits here. Same structure as the split, mirrored and dropped onto a color block.</p>
+        <a href="#" style="display:inline-block;background:#2b2b2b;color:#ede6dd;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;padding:13px 24px;text-decoration:none;">Primary CTA</a>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:flex;align-items:center;gap:14px;padding:40px 40px 0;"><div style="flex:1;height:1px;background:#b1a08d;"></div><div style="font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#b1a08d;font-weight:700;white-space:nowrap;">Section label</div><div style="flex:1;height:1px;background:#b1a08d;"></div></div>
+
+  <!-- REF MARKER: delete before publishing --><div data-ref style="background:#2b2b2b;color:#e7c866;font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;padding:6px 12px;">Block 8 | Numbered grid | three steps, White cards</div>
+  <div data-reveal style="padding:28px 40px 48px;">
+    <div style="text-align:center;margin:0 0 28px;">
+      <div style="text-align:center;"><h2 style="display:inline-block;font-family:'Liberator',serif;font-weight:700;font-size:22px;letter-spacing:.3em;text-transform:uppercase;line-height:1.3;color:#2b2b2b;margin:0 0 14px;padding:0 0 10px 0;border-bottom:2px solid #e1914a;">How it work<span style="letter-spacing:0;">s</span></h2></div>
+      <p style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;line-height:1.6;max-width:460px;margin:0 auto;">One line that frames the three steps</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:14px;">
+      <div style="flex:1 1 160px;box-sizing:border-box;background:#ffffff;padding:24px 20px;text-align:center;border-top:5px solid #357568;">
+        <div style="font-family:'Domaine',serif;font-weight:700;font-size:44px;line-height:1;color:#357568;margin:0 0 10px;">1</div>
+        <svg viewBox="0 0 220 66" width="100%" style="max-width:200px;display:block;margin:0 auto 12px;" aria-label="Step one"><path id="mozzArcStepone" d="M20,54 Q110,6 200,54" fill="none"/><text font-family="Liberator, serif" font-weight="700" font-size="22" letter-spacing="5" fill="#2b2b2b" text-anchor="middle"><textPath href="#mozzArcStepone" startOffset="50%">STEP ONE</textPath></text><path d="M34,64 Q110,22 186,64" fill="none" stroke="#357568" stroke-width="2"/></svg><div data-arch-fallback style="display:none;text-align:center;margin:0 0 18px;"><span style="display:inline-block;font-family:'Liberator',serif;font-size:14px;letter-spacing:.3em;text-transform:uppercase;color:#2b2b2b;padding:0 0 6px 0;border-bottom:2px solid #2b2b2b;">STEP ON<span style="letter-spacing:0;">E</span></span></div>
+        <p style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;line-height:1.6;margin:0;">Short description of the first step</p>
+      </div>
+      <div style="flex:1 1 160px;box-sizing:border-box;background:#ffffff;padding:24px 20px;text-align:center;border-top:5px solid #e1914a;">
+        <div style="font-family:'Domaine',serif;font-weight:700;font-size:44px;line-height:1;color:#e1914a;margin:0 0 10px;">2</div>
+        <svg viewBox="0 0 220 66" width="100%" style="max-width:200px;display:block;margin:0 auto 12px;" aria-label="Step two"><path id="mozzArcSteptwo" d="M20,54 Q110,6 200,54" fill="none"/><text font-family="Liberator, serif" font-weight="700" font-size="22" letter-spacing="5" fill="#2b2b2b" text-anchor="middle"><textPath href="#mozzArcSteptwo" startOffset="50%">STEP TWO</textPath></text><path d="M34,64 Q110,22 186,64" fill="none" stroke="#e1914a" stroke-width="2"/></svg><div data-arch-fallback style="display:none;text-align:center;margin:0 0 18px;"><span style="display:inline-block;font-family:'Liberator',serif;font-size:14px;letter-spacing:.3em;text-transform:uppercase;color:#2b2b2b;padding:0 0 6px 0;border-bottom:2px solid #2b2b2b;">STEP TW<span style="letter-spacing:0;">O</span></span></div>
+        <p style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;line-height:1.6;margin:0;">Short description of the second step</p>
+      </div>
+      <div style="flex:1 1 160px;box-sizing:border-box;background:#ffffff;padding:24px 20px;text-align:center;border-top:5px solid #85a478;">
+        <div style="font-family:'Domaine',serif;font-weight:700;font-size:44px;line-height:1;color:#85a478;margin:0 0 10px;">3</div>
+        <svg viewBox="0 0 220 66" width="100%" style="max-width:200px;display:block;margin:0 auto 12px;" aria-label="Step three"><path id="mozzArcStepthree" d="M20,54 Q110,6 200,54" fill="none"/><text font-family="Liberator, serif" font-weight="700" font-size="22" letter-spacing="5" fill="#2b2b2b" text-anchor="middle"><textPath href="#mozzArcStepthree" startOffset="50%">STEP THREE</textPath></text><path d="M34,64 Q110,22 186,64" fill="none" stroke="#85a478" stroke-width="2"/></svg><div data-arch-fallback style="display:none;text-align:center;margin:0 0 18px;"><span style="display:inline-block;font-family:'Liberator',serif;font-size:14px;letter-spacing:.3em;text-transform:uppercase;color:#2b2b2b;padding:0 0 6px 0;border-bottom:2px solid #2b2b2b;">STEP THRE<span style="letter-spacing:0;">E</span></span></div>
+        <p style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;line-height:1.6;margin:0;">Short description of the third step</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- REF MARKER: delete before publishing --><div data-ref style="background:#2b2b2b;color:#e7c866;font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;padding:6px 12px;">Block 9A | Menu listing | text only, follows the printed menu</div>
+  <!-- FOOD LISTINGS follow the printed menu: centered items, underlined
+       Liberator name with legend icons, ingredients in caps, superscript $,
+       thin vertical rules between columns, arched section title. -->
+  <div data-reveal style="background:#ffffff;padding:40px 32px 44px;">
+    <svg viewBox="0 0 400 96" width="100%" style="max-width:360px;display:block;margin:0 auto 14px;" aria-label="Section Title"><path id="mozzArcMenu" d="M40,82 Q200,6 360,82" fill="none"/><text font-family="Liberator, serif" font-size="34" letter-spacing="6" fill="#2b2b2b" text-anchor="middle"><textPath href="#mozzArcMenu" startOffset="50%">SECTION TITLE</textPath></text><path d="M62,94 Q200,28 338,94" fill="none" stroke="#2b2b2b" stroke-width="2"/></svg><div data-arch-fallback style="display:none;text-align:center;margin:0 0 18px;"><span style="display:inline-block;font-family:'Liberator',serif;font-size:14px;letter-spacing:.3em;text-transform:uppercase;color:#2b2b2b;padding:0 0 6px 0;border-bottom:2px solid #2b2b2b;">SECTION TITL<span style="letter-spacing:0;">E</span></span></div>
+    <p style="text-align:center;font-size:12px;letter-spacing:.1em;text-transform:uppercase;line-height:1.6;margin:0 0 18px;">One line descriptor goes here</p>
+    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin:0 0 30px;">
+      <span><span style="display:inline-block;width:9px;height:9px;border:1.6px solid currentColor;transform:rotate(45deg);margin:0 3px;vertical-align:1px;"></span>&nbsp;New!</span><span><svg viewBox="0 0 16 16" width="14" height="14" style="vertical-align:-2px;" aria-label="Seasonal"><path d="M8 1.5l1.9 4.2 4.6.4-3.5 3 1.1 4.5L8 11.2 3.9 13.6 5 9.1 1.5 6.1l4.6-.4z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>&nbsp;Seasonal</span><span><svg viewBox="-1 -1 18 18" width="14" height="14" style="vertical-align:-2px;" aria-label="Spicy"><path d="M12.4,0 V2.6 M9.2,2.6 H15.6 M15.4,2.6 C16.6,9.2 11.8,14.8 0.3,11.6 C6.2,11.9 10.4,8.6 9.6,2.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="miter"/></svg>&nbsp;Spicy</span><span><svg viewBox="0 0 16 16" width="14" height="14" style="vertical-align:-2px;" aria-label="Vegetarian"><path d="M3 13C3 7 7 3 14 2c-1 7-5 11-11 11zM3 13l7-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>&nbsp;Vegetarian</span><span><span style="font-family:Georgia,serif;font-style:italic;font-size:15px;line-height:1;">W</span>&nbsp;White pizza</span>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;overflow:hidden;">
+      <div style="flex:1 1 180px;box-sizing:border-box;margin-left:-1px;border-left:1px solid #2b2b2b;padding:0 14px;">
+        <div style="text-align:center;margin:0 0 26px;"><div style="display:inline-block;font-family:'Liberator',serif;font-weight:700;font-size:17px;letter-spacing:.2em;text-transform:uppercase;line-height:1.3;margin:12px 0 10px;"><span style="border-bottom:1.5px solid #2b2b2b;padding-bottom:3px;">Item nam<span style="letter-spacing:0;">e</span></span>&nbsp;<svg viewBox="0 0 16 16" width="14" height="14" style="vertical-align:-2px;" aria-label="Vegetarian"><path d="M3 13C3 7 7 3 14 2c-1 7-5 11-11 11zM3 13l7-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div><div style="font-size:13px;letter-spacing:.06em;text-transform:uppercase;line-height:1.55;margin:0 0 6px;">Ingredient, ingredient, ingredient, ingredient</div><div style="font-size:14px;font-weight:700;letter-spacing:.04em;"><sup style="font-size:9px;">$</sup>00</div></div>
+        <div style="text-align:center;margin:0 0 26px;"><div style="display:inline-block;font-family:'Liberator',serif;font-weight:700;font-size:17px;letter-spacing:.2em;text-transform:uppercase;line-height:1.3;margin:12px 0 10px;"><span style="border-bottom:1.5px solid #2b2b2b;padding-bottom:3px;">Item nam<span style="letter-spacing:0;">e</span></span>&nbsp;<span style="display:inline-block;width:9px;height:9px;border:1.6px solid currentColor;transform:rotate(45deg);margin:0 3px;vertical-align:1px;"></span></div><div style="font-size:13px;letter-spacing:.06em;text-transform:uppercase;line-height:1.55;margin:0 0 6px;">Ingredient, ingredient, ingredient</div><div style="font-size:14px;font-weight:700;letter-spacing:.04em;"><sup style="font-size:9px;">$</sup>00</div></div>
+      </div>
+      <div style="flex:1 1 180px;box-sizing:border-box;margin-left:-1px;border-left:1px solid #2b2b2b;padding:0 14px;">
+        <div style="text-align:center;margin:0 0 26px;"><div style="display:inline-block;font-family:'Liberator',serif;font-weight:700;font-size:17px;letter-spacing:.2em;text-transform:uppercase;line-height:1.3;margin:12px 0 10px;"><span style="border-bottom:1.5px solid #2b2b2b;padding-bottom:3px;">Item nam<span style="letter-spacing:0;">e</span></span></div><div style="font-size:13px;letter-spacing:.06em;text-transform:uppercase;line-height:1.55;margin:0 0 6px;">Ingredient, ingredient, ingredient, ingredient</div><div style="font-size:14px;font-weight:700;letter-spacing:.04em;"><sup style="font-size:9px;">$</sup>00.5</div></div>
+        <div style="text-align:center;margin:0 0 26px;"><div style="display:inline-block;font-family:'Liberator',serif;font-weight:700;font-size:17px;letter-spacing:.2em;text-transform:uppercase;line-height:1.3;margin:12px 0 10px;"><span style="border-bottom:1.5px solid #2b2b2b;padding-bottom:3px;">Two line item nam<span style="letter-spacing:0;">e</span></span>&nbsp;<svg viewBox="-1 -1 18 18" width="14" height="14" style="vertical-align:-2px;" aria-label="Spicy"><path d="M12.4,0 V2.6 M9.2,2.6 H15.6 M15.4,2.6 C16.6,9.2 11.8,14.8 0.3,11.6 C6.2,11.9 10.4,8.6 9.6,2.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="miter"/></svg></div><div style="font-size:13px;letter-spacing:.06em;text-transform:uppercase;line-height:1.55;margin:0 0 6px;">Ingredient, ingredient, ingredient</div><div style="font-size:14px;font-weight:700;letter-spacing:.04em;"><sup style="font-size:9px;">$</sup>00</div></div>
+      </div>
+      <div style="flex:1 1 180px;box-sizing:border-box;margin-left:-1px;border-left:1px solid #2b2b2b;padding:0 14px;">
+        <div style="text-align:center;margin:0 0 26px;"><div style="display:inline-block;font-family:'Liberator',serif;font-weight:700;font-size:17px;letter-spacing:.2em;text-transform:uppercase;line-height:1.3;margin:12px 0 10px;"><span style="border-bottom:1.5px solid #2b2b2b;padding-bottom:3px;">Item nam<span style="letter-spacing:0;">e</span></span>&nbsp;<span style="font-family:Georgia,serif;font-style:italic;font-size:15px;line-height:1;">W</span></div><div style="font-size:13px;letter-spacing:.06em;text-transform:uppercase;line-height:1.55;margin:0 0 6px;">Ingredient, ingredient, ingredient, ingredient</div><div style="font-size:14px;font-weight:700;letter-spacing:.04em;"><sup style="font-size:9px;">$</sup>00</div></div>
+        <div style="text-align:center;margin:0 0 26px;"><div style="display:inline-block;font-family:'Liberator',serif;font-weight:700;font-size:17px;letter-spacing:.2em;text-transform:uppercase;line-height:1.3;margin:12px 0 10px;"><span style="border-bottom:1.5px solid #2b2b2b;padding-bottom:3px;">Item nam<span style="letter-spacing:0;">e</span></span>&nbsp;<svg viewBox="0 0 16 16" width="14" height="14" style="vertical-align:-2px;" aria-label="Seasonal"><path d="M8 1.5l1.9 4.2 4.6.4-3.5 3 1.1 4.5L8 11.2 3.9 13.6 5 9.1 1.5 6.1l4.6-.4z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>&nbsp;<svg viewBox="0 0 16 16" width="14" height="14" style="vertical-align:-2px;" aria-label="Vegetarian"><path d="M3 13C3 7 7 3 14 2c-1 7-5 11-11 11zM3 13l7-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>&nbsp;<span style="font-family:Georgia,serif;font-style:italic;font-size:15px;line-height:1;">W</span></div><div style="font-size:13px;letter-spacing:.06em;text-transform:uppercase;line-height:1.55;margin:0 0 6px;">Ingredient, ingredient, ingredient</div><div style="font-size:14px;font-weight:700;letter-spacing:.04em;"><sup style="font-size:9px;">$</sup>00</div></div>
+      </div>
+    </div>
+    <div style="text-align:center;margin:18px 0 0;">
+      <div style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;margin:0 0 8px;">Popular add-ons</div>
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px 24px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;">
+        <span>Add-on&nbsp;&nbsp;<strong>0</strong></span><span>Add-on&nbsp;&nbsp;<strong>0</strong></span><span>Add-on&nbsp;&nbsp;<strong>0</strong></span><span>Add-on&nbsp;&nbsp;<strong>0</strong></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- REF MARKER: delete before publishing --><div data-ref style="background:#2b2b2b;color:#e7c866;font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;padding:6px 12px;">Block 9B | Product grid | photos with menu-style listing</div>
+  <div data-reveal style="background:#ffffff;padding:8px 32px 48px;">
+    <div style="display:flex;flex-wrap:wrap;gap:22px 16px;">
+      <a href="#" style="flex:1 1 170px;text-decoration:none;color:#2b2b2b;display:block;">
+        <div style="position:relative;width:100%;aspect-ratio:1/1;background:#b1a08d;overflow:hidden;"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#ede6dd;">Photo | item one</div><img src="" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;" onerror="this.style.display='none'"></div>
+        <div style="text-align:center;margin:0 0 26px;"><div style="display:inline-block;font-family:'Liberator',serif;font-weight:700;font-size:17px;letter-spacing:.2em;text-transform:uppercase;line-height:1.3;margin:12px 0 10px;"><span style="border-bottom:1.5px solid #2b2b2b;padding-bottom:3px;">Item nam<span style="letter-spacing:0;">e</span></span>&nbsp;<svg viewBox="0 0 16 16" width="14" height="14" style="vertical-align:-2px;" aria-label="Seasonal"><path d="M8 1.5l1.9 4.2 4.6.4-3.5 3 1.1 4.5L8 11.2 3.9 13.6 5 9.1 1.5 6.1l4.6-.4z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg></div><div style="font-size:13px;letter-spacing:.06em;text-transform:uppercase;line-height:1.55;margin:0 0 6px;">Ingredient, ingredient, ingredient</div><div style="font-size:14px;font-weight:700;letter-spacing:.04em;"><sup style="font-size:9px;">$</sup>00</div></div>
+      </a>
+      <a href="#" style="flex:1 1 170px;text-decoration:none;color:#2b2b2b;display:block;">
+        <div style="position:relative;width:100%;aspect-ratio:1/1;background:#b1a08d;overflow:hidden;"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#ede6dd;">Photo | item two</div><img src="" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;" onerror="this.style.display='none'"></div>
+        <div style="text-align:center;margin:0 0 26px;"><div style="display:inline-block;font-family:'Liberator',serif;font-weight:700;font-size:17px;letter-spacing:.2em;text-transform:uppercase;line-height:1.3;margin:12px 0 10px;"><span style="border-bottom:1.5px solid #2b2b2b;padding-bottom:3px;">Item nam<span style="letter-spacing:0;">e</span></span>&nbsp;<svg viewBox="0 0 16 16" width="14" height="14" style="vertical-align:-2px;" aria-label="Vegetarian"><path d="M3 13C3 7 7 3 14 2c-1 7-5 11-11 11zM3 13l7-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div><div style="font-size:13px;letter-spacing:.06em;text-transform:uppercase;line-height:1.55;margin:0 0 6px;">Ingredient, ingredient, ingredient</div><div style="font-size:14px;font-weight:700;letter-spacing:.04em;"><sup style="font-size:9px;">$</sup>00</div></div>
+      </a>
+      <a href="#" style="flex:1 1 170px;text-decoration:none;color:#2b2b2b;display:block;">
+        <div style="position:relative;width:100%;aspect-ratio:1/1;background:#b1a08d;overflow:hidden;"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#ede6dd;">Photo | item three</div><img src="" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;" onerror="this.style.display='none'"></div>
+        <div style="text-align:center;margin:0 0 26px;"><div style="display:inline-block;font-family:'Liberator',serif;font-weight:700;font-size:17px;letter-spacing:.2em;text-transform:uppercase;line-height:1.3;margin:12px 0 10px;"><span style="border-bottom:1.5px solid #2b2b2b;padding-bottom:3px;">Item nam<span style="letter-spacing:0;">e</span></span>&nbsp;<span style="display:inline-block;width:9px;height:9px;border:1.6px solid currentColor;transform:rotate(45deg);margin:0 3px;vertical-align:1px;"></span></div><div style="font-size:13px;letter-spacing:.06em;text-transform:uppercase;line-height:1.55;margin:0 0 6px;">Ingredient, ingredient, ingredient</div><div style="font-size:14px;font-weight:700;letter-spacing:.04em;"><sup style="font-size:9px;">$</sup>00</div></div>
+      </a>
+    </div>
+  </div>
+
+  <!-- REF MARKER: delete before publishing --><div data-ref style="background:#2b2b2b;color:#e7c866;font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;padding:6px 12px;">Block 10 | Feature inset | solid Teal menu-frame shape, arched eyebrow</div>
+  <!-- Arched text uses inline SVG. Confirm it survives a real PopMenu paste
+       before relying on it. If it gets stripped, use a flat eyebrow instead. -->
+  <div data-reveal style="padding:44px 40px;">
+    <div style="position:relative;"><div style="position:absolute;background:#357568;top:0;bottom:0;left:37px;right:37px;"></div><div style="position:absolute;background:#357568;left:0;right:0;top:37px;bottom:37px;"></div><svg viewBox="0 0 194 194" width="38" height="38" style="position:absolute;top:0;left:0;overflow:visible;transform:none;" aria-hidden="true"><path d="M0,194 H75 A119,119 0 0 1 194,75 V0 H195 V195 H0 Z" fill="#357568"/><circle cx="43" cy="43" r="40" fill="#357568"/></svg><svg viewBox="0 0 194 194" width="38" height="38" style="position:absolute;top:0;right:0;overflow:visible;transform:scaleX(-1);" aria-hidden="true"><path d="M0,194 H75 A119,119 0 0 1 194,75 V0 H195 V195 H0 Z" fill="#357568"/><circle cx="43" cy="43" r="40" fill="#357568"/></svg><svg viewBox="0 0 194 194" width="38" height="38" style="position:absolute;bottom:0;left:0;overflow:visible;transform:scaleY(-1);" aria-hidden="true"><path d="M0,194 H75 A119,119 0 0 1 194,75 V0 H195 V195 H0 Z" fill="#357568"/><circle cx="43" cy="43" r="40" fill="#357568"/></svg><svg viewBox="0 0 194 194" width="38" height="38" style="position:absolute;bottom:0;right:0;overflow:visible;transform:scale(-1,-1);" aria-hidden="true"><path d="M0,194 H75 A119,119 0 0 1 194,75 V0 H195 V195 H0 Z" fill="#357568"/><circle cx="43" cy="43" r="40" fill="#357568"/></svg><div style="position:relative;padding:44px 38px;"><div style="color:#ede6dd;text-align:center;padding:0 0 6px;">
+      <svg viewBox="0 0 400 96" width="100%" style="max-width:340px;display:block;margin:0 auto 22px;" aria-hidden="true">
+        <path id="mozzArc" d="M50,82 Q200,8 350,82" fill="none"/>
+        <text font-family="Liberator, serif" font-size="26" letter-spacing="5" fill="#8ec7b6" text-anchor="middle"><textPath href="#mozzArc" startOffset="50%">ARCHED EYEBROW</textPath></text>
+        <path d="M78,94 Q200,32 322,94" fill="none" stroke="#8ec7b6" stroke-width="2.5"/>
+      </svg><div data-arch-fallback style="display:none;text-align:center;margin:0 0 18px;"><span style="display:inline-block;font-family:'Liberator',serif;font-size:14px;letter-spacing:.3em;text-transform:uppercase;color:#8ec7b6;padding:0 0 6px 0;border-bottom:2px solid #8ec7b6;">ARCHED EYEBRO<span style="letter-spacing:0;">W</span></span></div>
+      <div style="text-align:center;"><h2 style="display:inline-block;font-family:'Liberator',serif;font-weight:700;font-size:22px;letter-spacing:.3em;text-transform:uppercase;line-height:1.35;color:#ede6dd;margin:0 0 16px;padding:0 0 10px 0;border-bottom:2px solid #8ec7b6;">Feature headlin<span style="letter-spacing:0;">e</span></h2></div>
+      <p style="font-size:15px;line-height:1.65;max-width:440px;margin:0 auto 24px;color:#ede6dd;">Two to three sentences. This is the go-to for giveback, community, and anything that deserves its own spotlight.</p>
+      <a href="#" style="display:inline-block;background:#ede6dd;color:#357568;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;padding:13px 24px;text-decoration:none;">Learn more</a>
+    </div></div></div>
+  </div>
+
+  <!-- REF MARKER: delete before publishing --><div data-ref style="background:#2b2b2b;color:#e7c866;font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;padding:6px 12px;">Block 11 | Big hero | Red full bleed, arch + underline, Domaine number, tile edge</div>
+  <div data-reveal style="background:#d84b39;color:#ede6dd;">
+    <div style="padding:52px 40px 44px;text-align:center;">
+      <svg viewBox="0 0 400 92" width="100%" style="max-width:320px;display:block;margin:0 auto 24px;" aria-label="Arched eyebrow">
+        <path id="mozzArcBleedTop" d="M50,80 Q200,8 350,80" fill="none"/>
+        <text font-family="Liberator, serif" font-size="26" letter-spacing="5" fill="#2b2b2b" text-anchor="middle"><textPath href="#mozzArcBleedTop" startOffset="50%">ARCHED EYEBROW</textPath></text>
+        <path d="M74,90 Q200,28 326,90" fill="none" stroke="#2b2b2b" stroke-width="2.5"/>
+      </svg><div data-arch-fallback style="display:none;text-align:center;margin:0 0 18px;"><span style="display:inline-block;font-family:'Liberator',serif;font-size:14px;letter-spacing:.3em;text-transform:uppercase;color:#2b2b2b;padding:0 0 6px 0;border-bottom:2px solid #2b2b2b;">ARCHED EYEBRO<span style="letter-spacing:0;">W</span></span></div>
+      <h2 style="font-family:'Liberator',serif;font-weight:700;font-size:clamp(32px,7.5vw,48px);line-height:1.08;letter-spacing:.12em;padding-left:.12em;text-transform:uppercase;margin:0 0 6px;color:#ede6dd;">Big statement<br>headline</h2>
+      <div style="font-family:'Domaine',serif;font-weight:700;font-size:clamp(64px,16vw,104px);line-height:1;color:#2b2b2b;margin:0 0 10px;">25%</div>
+      <div style="font-size:16px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#2b2b2b;margin:0 0 12px;">Offer or detail line</div>
+      <div style="display:inline-block;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#2b2b2b;padding:0 0 10px;border-bottom:2px solid #2b2b2b;margin:0 0 14px;">Time&nbsp;&nbsp;|&nbsp;&nbsp;Fine prin<span style="letter-spacing:0;">t</span></div>
+      <svg viewBox="0 0 400 80" width="100%" style="max-width:360px;display:block;margin:0 auto;" aria-label="Closing arched line">
+        <path id="mozzArcBleedBottom" d="M40,22 Q200,82 360,22" fill="none"/>
+        <text font-family="Metric, sans-serif" font-weight="700" font-size="15" letter-spacing="2" fill="#2b2b2b" text-anchor="middle"><textPath href="#mozzArcBleedBottom" startOffset="50%">CLOSING LINE ON A SMILE ARC</textPath></text>
+        <path d="M50,40 Q200,100 350,40" fill="none" stroke="#2b2b2b" stroke-width="2"/>
+      </svg><div data-arch-fallback style="display:none;text-align:center;margin:0 0 18px;"><span style="display:inline-block;font-family:'Liberator',serif;font-size:14px;letter-spacing:.3em;text-transform:uppercase;color:#2b2b2b;padding:0 0 6px 0;border-bottom:2px solid #2b2b2b;">CLOSING LINE ON A SMILE AR<span style="letter-spacing:0;">C</span></span></div>
+    </div>
+    <div style="width:100%;overflow:hidden;line-height:0;"><div style="display:flex;flex-wrap:nowrap;"><div style="flex:0 0 40px;width:40px;height:40px;background:#8ec7b6;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#b1a08d;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#8ec7b6;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#b1a08d;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#ede6dd;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#357568;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:transparent;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#b1a08d;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#ede6dd;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#85a478;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#8ec7b6;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:transparent;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#85a478;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#357568;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#8ec7b6;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#85a478;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#b1a08d;"></div></div><div style="display:flex;flex-wrap:nowrap;"><div style="flex:0 0 40px;width:40px;height:40px;background:transparent;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#85a478;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#b1a08d;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:transparent;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#357568;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#8ec7b6;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#357568;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#85a478;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:transparent;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#b1a08d;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#357568;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#ede6dd;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#8ec7b6;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#ede6dd;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#85a478;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#357568;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#85a478;"></div></div></div>
+  </div>
+
+  <!-- REF MARKER: delete before publishing --><div data-ref style="background:#2b2b2b;color:#e7c866;font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;padding:6px 12px;">Block 12 | Stat row | big numbers</div>
+  <div data-reveal style="padding:44px 40px;">
+    <div style="display:flex;flex-wrap:wrap;gap:0;border-top:2px solid #2b2b2b;border-bottom:2px solid #2b2b2b;">
+      <div style="flex:1 1 150px;padding:22px 12px;text-align:center;">
+        <div style="font-family:'Domaine',serif;font-weight:700;font-size:56px;line-height:1;color:#357568;">0</div>
+        <div style="font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;margin:8px 0 0;">Stat label</div>
+      </div>
+      <div style="flex:1 1 150px;padding:22px 12px;text-align:center;border-left:1px solid #b1a08d;">
+        <div style="font-family:'Domaine',serif;font-weight:700;font-size:56px;line-height:1;color:#d84b39;">0</div>
+        <div style="font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;margin:8px 0 0;">Stat label</div>
+      </div>
+      <div style="flex:1 1 150px;padding:22px 12px;text-align:center;border-left:1px solid #b1a08d;">
+        <div style="font-family:'Domaine',serif;font-weight:700;font-size:56px;line-height:1;color:#e1914a;">0</div>
+        <div style="font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;margin:8px 0 0;">Stat label</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REF MARKER: delete before publishing --><div data-ref style="background:#2b2b2b;color:#e7c866;font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;padding:6px 12px;">Block 13 | Dates | Dark (events) with tile edge on top</div>
+  <div data-reveal style="background:#2b2b2b;color:#ede6dd;">
+    <div style="width:100%;overflow:hidden;line-height:0;"><div style="display:flex;flex-wrap:nowrap;"><div style="flex:0 0 40px;width:40px;height:40px;background:#d84b39;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#357568;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:transparent;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#357568;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:transparent;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#357568;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:transparent;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#85a478;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#d84b39;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#ede6dd;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#85a478;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:transparent;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#d84b39;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:transparent;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#d84b39;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:transparent;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#357568;"></div></div><div style="display:flex;flex-wrap:nowrap;"><div style="flex:0 0 40px;width:40px;height:40px;background:#85a478;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#b1a08d;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#e1914a;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#85a478;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#ede6dd;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#8ec7b6;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#ede6dd;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#357568;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#e1914a;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:transparent;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#d84b39;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#b1a08d;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#e1914a;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#ede6dd;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#85a478;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#ede6dd;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#85a478;"></div></div></div>
+    <div style="padding:40px 40px 44px;">
+      <div style="text-align:center;"><h2 style="display:inline-block;font-family:'Liberator',serif;font-weight:700;font-size:22px;letter-spacing:.3em;text-transform:uppercase;line-height:1.3;color:#ede6dd;margin:0 0 22px;padding:0 0 10px 0;border-bottom:2px solid #e1914a;">Mark the calenda<span style="letter-spacing:0;">r</span></h2></div>
+      <div style="text-align:center;padding:18px 0;border-top:1px solid #4a4a4a;"><div style="font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:#e1914a;margin:0 0 6px;">Mon 1st</div><div style="font-family:'Liberator',serif;font-size:19px;letter-spacing:.22em;text-transform:uppercase;margin:0 0 6px;"><span style="border-bottom:1.5px solid #ede6dd;padding-bottom:2px;">Event nam<span style="letter-spacing:0;">e</span></span></div><div style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;line-height:1.6;color:#b1a08d;">Location | Time | Detail</div></div>
+      <div style="text-align:center;padding:18px 0;border-top:1px solid #4a4a4a;"><div style="font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:#8ec7b6;margin:0 0 6px;">Mon 2nd</div><div style="font-family:'Liberator',serif;font-size:19px;letter-spacing:.22em;text-transform:uppercase;margin:0 0 6px;"><span style="border-bottom:1.5px solid #ede6dd;padding-bottom:2px;">Event nam<span style="letter-spacing:0;">e</span></span></div><div style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;line-height:1.6;color:#b1a08d;">Location | Time | Detail</div></div>
+      <div style="text-align:center;padding:18px 0;border-top:1px solid #4a4a4a;border-bottom:1px solid #4a4a4a;"><div style="font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:#d84b39;margin:0 0 6px;">Mon 3rd</div><div style="font-family:'Liberator',serif;font-size:19px;letter-spacing:.22em;text-transform:uppercase;margin:0 0 6px;"><span style="border-bottom:1.5px solid #ede6dd;padding-bottom:2px;">Event nam<span style="letter-spacing:0;">e</span></span></div><div style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;line-height:1.6;color:#b1a08d;">Location | Time | Detail</div></div>
+    </div>
+  </div>
+
+  <!-- REF MARKER: delete before publishing --><div data-ref style="background:#2b2b2b;color:#e7c866;font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;padding:6px 12px;">Block 14 | Quote | menu style, line frame, Domaine quote mark</div>
+  <div data-reveal style="padding:44px 40px;">
+    <div style="position:relative;"><svg viewBox="0 0 194 194" width="38" height="38" style="position:absolute;top:0;left:0;overflow:visible;transform:none;" aria-hidden="true"><path d="M0,194 H75 A119,119 0 0 1 194,75 V0" fill="none" stroke="#2b2b2b" stroke-width="2" vector-effect="non-scaling-stroke"/><circle cx="43" cy="43" r="40" fill="none" stroke="#2b2b2b" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><svg viewBox="0 0 194 194" width="38" height="38" style="position:absolute;top:0;right:0;overflow:visible;transform:scaleX(-1);" aria-hidden="true"><path d="M0,194 H75 A119,119 0 0 1 194,75 V0" fill="none" stroke="#2b2b2b" stroke-width="2" vector-effect="non-scaling-stroke"/><circle cx="43" cy="43" r="40" fill="none" stroke="#2b2b2b" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><svg viewBox="0 0 194 194" width="38" height="38" style="position:absolute;bottom:0;left:0;overflow:visible;transform:scaleY(-1);" aria-hidden="true"><path d="M0,194 H75 A119,119 0 0 1 194,75 V0" fill="none" stroke="#2b2b2b" stroke-width="2" vector-effect="non-scaling-stroke"/><circle cx="43" cy="43" r="40" fill="none" stroke="#2b2b2b" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><svg viewBox="0 0 194 194" width="38" height="38" style="position:absolute;bottom:0;right:0;overflow:visible;transform:scale(-1,-1);" aria-hidden="true"><path d="M0,194 H75 A119,119 0 0 1 194,75 V0" fill="none" stroke="#2b2b2b" stroke-width="2" vector-effect="non-scaling-stroke"/><circle cx="43" cy="43" r="40" fill="none" stroke="#2b2b2b" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><div style="position:absolute;background:#2b2b2b;top:-1px;left:38px;right:38px;height:2px;"></div><div style="position:absolute;background:#2b2b2b;bottom:-1px;left:38px;right:38px;height:2px;"></div><div style="position:absolute;background:#2b2b2b;left:-1px;top:38px;bottom:38px;width:2px;"></div><div style="position:absolute;background:#2b2b2b;right:-1px;top:38px;bottom:38px;width:2px;"></div><div style="position:relative;padding:44px 38px;"><div style="text-align:center;padding:4px 6px 2px;">
+      <svg viewBox="0 0 400 96" width="100%" style="max-width:360px;display:block;margin:0 auto 14px;" aria-label="Guest Review"><path id="mozzArcQuote" d="M40,82 Q200,6 360,82" fill="none"/><text font-family="Liberator, serif" font-size="34" letter-spacing="6" fill="#2b2b2b" text-anchor="middle"><textPath href="#mozzArcQuote" startOffset="50%">GUEST REVIEW</textPath></text><path d="M62,94 Q200,28 338,94" fill="none" stroke="#2b2b2b" stroke-width="2"/></svg><div data-arch-fallback style="display:none;text-align:center;margin:0 0 18px;"><span style="display:inline-block;font-family:'Liberator',serif;font-size:14px;letter-spacing:.3em;text-transform:uppercase;color:#2b2b2b;padding:0 0 6px 0;border-bottom:2px solid #2b2b2b;">GUEST REVIE<span style="letter-spacing:0;">W</span></span></div>
+      <div style="font-family:'Domaine',serif;font-weight:700;font-size:64px;line-height:.7;color:#85a478;margin:20px 0 4px;">&ldquo;</div>
+      <p style="font-size:15px;letter-spacing:.08em;text-transform:uppercase;line-height:1.75;max-width:460px;margin:0 auto 22px;">Pull quote or guest review goes here, one to three lines, set like the ingredient lines on our menu</p>
+      <div style="display:inline-block;font-family:'Liberator',serif;font-weight:700;font-size:17px;letter-spacing:.2em;text-transform:uppercase;margin:0 0 8px;"><span style="border-bottom:1.5px solid #2b2b2b;padding-bottom:3px;">Guest nam<span style="letter-spacing:0;">e</span></span></div>
+      <div style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;line-height:1.6;">Location&nbsp;&nbsp;|&nbsp;&nbsp;Source</div>
+    </div></div></div>
+  </div>
+
+  <div style="display:flex;align-items:center;gap:14px;padding:40px 40px 0;"><div style="flex:1;height:1px;background:#b1a08d;"></div><div style="font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#b1a08d;font-weight:700;white-space:nowrap;">Section label</div><div style="flex:1;height:1px;background:#b1a08d;"></div></div>
+
+  <!-- REF MARKER: delete before publishing --><div data-ref style="background:#2b2b2b;color:#e7c866;font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;padding:6px 12px;">Block 15 | Flip cards | tap to flip</div>
+  <div data-reveal style="padding:28px 40px 48px;">
+    <div style="text-align:center;"><h2 style="display:inline-block;font-family:'Liberator',serif;font-weight:700;font-size:22px;letter-spacing:.3em;text-transform:uppercase;line-height:1.3;color:#2b2b2b;margin:0 0 12px;padding:0 0 10px 0;border-bottom:2px solid #357568;">Flip card headlin<span style="letter-spacing:0;">e</span></h2></div>
+    <p style="text-align:center;font-size:12px;letter-spacing:.1em;text-transform:uppercase;line-height:1.6;margin:0 0 24px;">Tap a card to flip</p>
+    <div style="display:flex;flex-wrap:wrap;gap:14px;">
+      <div onclick="var i=this.firstElementChild;i.style.transform=i.style.transform?'':'rotateY(180deg)';" style="flex:1 1 160px;box-sizing:border-box;height:250px;perspective:900px;cursor:pointer;">
+        <div style="position:relative;width:100%;height:100%;transition:transform .6s ease;transform-style:preserve-3d;">
+          <div style="position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#b1a08d;display:flex;flex-direction:column;justify-content:flex-end;">
+            <img src="" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none'">
+            <div style="position:relative;background:#357568;color:#ede6dd;padding:10px 14px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;">Front label</div>
+          </div>
+          <div style="position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:rotateY(180deg);background:#357568;color:#ede6dd;padding:22px 18px;box-sizing:border-box;">
+            <div style="font-family:'Liberator',serif;font-size:17px;letter-spacing:.22em;text-transform:uppercase;margin:0 0 10px;">Back title</div>
+            <p style="font-size:14px;line-height:1.55;margin:0;">Short reveal copy on the back of the card.</p>
+          </div>
+        </div>
+      </div>
+      <div onclick="var i=this.firstElementChild;i.style.transform=i.style.transform?'':'rotateY(180deg)';" style="flex:1 1 160px;box-sizing:border-box;height:250px;perspective:900px;cursor:pointer;">
+        <div style="position:relative;width:100%;height:100%;transition:transform .6s ease;transform-style:preserve-3d;">
+          <div style="position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#b1a08d;display:flex;flex-direction:column;justify-content:flex-end;">
+            <img src="" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none'">
+            <div style="position:relative;background:#d84b39;color:#ede6dd;padding:10px 14px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;">Front label</div>
+          </div>
+          <div style="position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:rotateY(180deg);background:#d84b39;color:#ede6dd;padding:22px 18px;box-sizing:border-box;">
+            <div style="font-family:'Liberator',serif;font-size:17px;letter-spacing:.22em;text-transform:uppercase;margin:0 0 10px;">Back title</div>
+            <p style="font-size:14px;line-height:1.55;margin:0;">Short reveal copy on the back of the card.</p>
+          </div>
+        </div>
+      </div>
+      <div onclick="var i=this.firstElementChild;i.style.transform=i.style.transform?'':'rotateY(180deg)';" style="flex:1 1 160px;box-sizing:border-box;height:250px;perspective:900px;cursor:pointer;">
+        <div style="position:relative;width:100%;height:100%;transition:transform .6s ease;transform-style:preserve-3d;">
+          <div style="position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#b1a08d;display:flex;flex-direction:column;justify-content:flex-end;">
+            <img src="" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none'">
+            <div style="position:relative;background:#e1914a;color:#2b2b2b;padding:10px 14px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;">Front label</div>
+          </div>
+          <div style="position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:rotateY(180deg);background:#e1914a;color:#2b2b2b;padding:22px 18px;box-sizing:border-box;">
+            <div style="font-family:'Liberator',serif;font-size:17px;letter-spacing:.22em;text-transform:uppercase;margin:0 0 10px;">Back title</div>
+            <p style="font-size:14px;line-height:1.55;margin:0;">Short reveal copy on the back of the card.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REF MARKER: delete before publishing --><div data-ref style="background:#2b2b2b;color:#e7c866;font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;padding:6px 12px;">Block 16 | Two-up promo tiles | Teal and Dark</div>
+  <div data-reveal style="display:flex;flex-wrap:wrap;">
+    <a href="#" style="flex:1 1 280px;box-sizing:border-box;background:#357568;color:#ede6dd;padding:40px 32px;text-decoration:none;display:block;text-align:center;">
+      <div style="display:inline-block;font-family:'Liberator',serif;font-weight:700;font-size:20px;letter-spacing:.3em;text-transform:uppercase;line-height:1.35;margin:0 0 14px;padding:0 0 10px 0;border-bottom:2px solid currentColor;">Promo headlin<span style="letter-spacing:0;">e</span></div>
+      <p style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;line-height:1.6;margin:0 0 18px;">One line of supporting copy</p>
+      <span style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;border-bottom:2px solid #ede6dd;padding-bottom:2px;">Link text <span style="letter-spacing:0;">&rarr;</span></span>
+    </a>
+    <a href="#" style="flex:1 1 280px;box-sizing:border-box;background:#2b2b2b;color:#ede6dd;padding:40px 32px;text-decoration:none;display:block;text-align:center;">
+      <div style="display:inline-block;font-family:'Liberator',serif;font-weight:700;font-size:20px;letter-spacing:.3em;text-transform:uppercase;line-height:1.35;margin:0 0 14px;padding:0 0 10px 0;border-bottom:2px solid #e1914a;">Promo headlin<span style="letter-spacing:0;">e</span></div>
+      <p style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;line-height:1.6;margin:0 0 18px;">One line of supporting copy</p>
+      <span style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;border-bottom:2px solid #e1914a;padding-bottom:2px;">Link text <span style="letter-spacing:0;">&rarr;</span></span>
+    </a>
+  </div>
+
+  <!-- REF MARKER: delete before publishing --><div data-ref style="background:#2b2b2b;color:#e7c866;font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;padding:6px 12px;">Block 17 | Offer code | menu frame outline, code chip, expandable terms</div>
+  <div data-reveal style="padding:44px 40px;">
+    <div style="position:relative;"><svg viewBox="0 0 194 194" width="38" height="38" style="position:absolute;top:0;left:0;overflow:visible;transform:none;" aria-hidden="true"><path d="M0,194 H75 A119,119 0 0 1 194,75 V0" fill="none" stroke="#2b2b2b" stroke-width="2" vector-effect="non-scaling-stroke"/><circle cx="43" cy="43" r="40" fill="none" stroke="#2b2b2b" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><svg viewBox="0 0 194 194" width="38" height="38" style="position:absolute;top:0;right:0;overflow:visible;transform:scaleX(-1);" aria-hidden="true"><path d="M0,194 H75 A119,119 0 0 1 194,75 V0" fill="none" stroke="#2b2b2b" stroke-width="2" vector-effect="non-scaling-stroke"/><circle cx="43" cy="43" r="40" fill="none" stroke="#2b2b2b" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><svg viewBox="0 0 194 194" width="38" height="38" style="position:absolute;bottom:0;left:0;overflow:visible;transform:scaleY(-1);" aria-hidden="true"><path d="M0,194 H75 A119,119 0 0 1 194,75 V0" fill="none" stroke="#2b2b2b" stroke-width="2" vector-effect="non-scaling-stroke"/><circle cx="43" cy="43" r="40" fill="none" stroke="#2b2b2b" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><svg viewBox="0 0 194 194" width="38" height="38" style="position:absolute;bottom:0;right:0;overflow:visible;transform:scale(-1,-1);" aria-hidden="true"><path d="M0,194 H75 A119,119 0 0 1 194,75 V0" fill="none" stroke="#2b2b2b" stroke-width="2" vector-effect="non-scaling-stroke"/><circle cx="43" cy="43" r="40" fill="none" stroke="#2b2b2b" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><div style="position:absolute;background:#2b2b2b;top:-1px;left:38px;right:38px;height:2px;"></div><div style="position:absolute;background:#2b2b2b;bottom:-1px;left:38px;right:38px;height:2px;"></div><div style="position:absolute;background:#2b2b2b;left:-1px;top:38px;bottom:38px;width:2px;"></div><div style="position:absolute;background:#2b2b2b;right:-1px;top:38px;bottom:38px;width:2px;"></div><div style="position:relative;padding:44px 38px;"><div style="text-align:center;">
+      <div style="text-align:center;"><h2 style="display:inline-block;font-family:'Liberator',serif;font-weight:700;font-size:22px;letter-spacing:.3em;text-transform:uppercase;line-height:1.35;color:#2b2b2b;margin:0 0 14px;padding:0 0 10px 0;border-bottom:2px solid #2b2b2b;">Offer headline goes her<span style="letter-spacing:0;">e</span></h2></div>
+      <p style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;line-height:1.6;margin:0 0 18px;">One line explaining the offer and where it works</p>
+      <div style="display:inline-block;background:#2b2b2b;color:#ede6dd;font-size:16px;letter-spacing:.24em;font-weight:700;padding:12px 22px;margin:0 0 14px;">CODE2026</div>
+      <details style="font-size:13px;line-height:1.55;color:#2b2b2b;max-width:440px;margin:0 auto;">
+        <summary style="cursor:pointer;color:#357568;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:11px;">See terms</summary>
+        <p style="margin:10px 0 0;text-align:left;">Fine print goes here. Valid dates, locations, ordering channels, limits, and exclusions.</p>
+      </details>
+    </div></div></div>
+  </div>
+
+  <!-- REF MARKER: delete before publishing --><div data-ref style="background:#2b2b2b;color:#e7c866;font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;padding:6px 12px;">Block 18 | Photo banner | full width with overlay</div>
+  <div data-reveal style="position:relative;">
+    <div style="position:relative;width:100%;aspect-ratio:16/9;background:#b1a08d;overflow:hidden;"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#ede6dd;">Photo | banner</div><img src="" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;" onerror="this.style.display='none'"></div>
+    <div style="position:absolute;left:0;right:0;bottom:0;background:#2b2b2b;padding:18px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+      <div style="font-family:'Liberator',serif;font-size:18px;letter-spacing:.24em;text-transform:uppercase;color:#ede6dd;line-height:1.3;">Banner caption headline</div>
+      <a href="#" style="background:#e1914a;color:#2b2b2b;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;padding:10px 18px;text-decoration:none;">CTA</a>
+    </div>
+  </div>
+
+  <div style="display:flex;align-items:center;gap:14px;padding:40px 40px 0;"><div style="flex:1;height:1px;background:#b1a08d;"></div><div style="font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#b1a08d;font-weight:700;white-space:nowrap;">Section label</div><div style="flex:1;height:1px;background:#b1a08d;"></div></div>
+
+  <!-- REF MARKER: delete before publishing --><div data-ref style="background:#2b2b2b;color:#e7c866;font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;padding:6px 12px;">Block 19 | FAQ | expandable questions</div>
+  <div data-reveal style="padding:28px 40px 44px;">
+    <div style="text-align:center;"><h2 style="display:inline-block;font-family:'Liberator',serif;font-weight:700;font-size:22px;letter-spacing:.3em;text-transform:uppercase;line-height:1.3;color:#2b2b2b;margin:0 0 22px;padding:0 0 10px 0;border-bottom:2px solid #d84b39;">Good to kno<span style="letter-spacing:0;">w</span></h2></div>
+    <details style="border-top:1px solid #2b2b2b;padding:16px 0;">
+      <summary style="cursor:pointer;font-size:15px;font-weight:700;letter-spacing:.04em;">Question goes here?</summary>
+      <p style="font-size:15px;line-height:1.65;margin:10px 0 0;">Answer goes here. Keep it to one or two sentences.</p>
+    </details>
+    <details style="border-top:1px solid #2b2b2b;padding:16px 0;">
+      <summary style="cursor:pointer;font-size:15px;font-weight:700;letter-spacing:.04em;">Question goes here?</summary>
+      <p style="font-size:15px;line-height:1.65;margin:10px 0 0;">Answer goes here. Keep it to one or two sentences.</p>
+    </details>
+    <details style="border-top:1px solid #2b2b2b;border-bottom:1px solid #2b2b2b;padding:16px 0;">
+      <summary style="cursor:pointer;font-size:15px;font-weight:700;letter-spacing:.04em;">Question goes here?</summary>
+      <p style="font-size:15px;line-height:1.65;margin:10px 0 0;">Answer goes here. Keep it to one or two sentences.</p>
+    </details>
+  </div>
+
+  <!-- REF MARKER: delete before publishing --><div data-ref style="background:#2b2b2b;color:#e7c866;font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;padding:6px 12px;">Block 20 | Bespoke slot | frame for custom builds</div>
+  <!-- Swipe widgets, scratch-offs, selectors, anything custom: build it inside
+       this frame so it keeps the same padding, label, and rhythm as the rest. -->
+  <div data-reveal style="padding:0 40px 44px;">
+    <div style="background:#ffffff;padding:30px 24px;text-align:center;">
+      <div style="text-align:center;"><h2 style="display:inline-block;font-family:'Liberator',serif;font-weight:700;font-size:22px;letter-spacing:.3em;text-transform:uppercase;line-height:1.35;color:#2b2b2b;margin:0 0 18px;padding:0 0 10px 0;border-bottom:2px solid #357568;">Custom block headlin<span style="letter-spacing:0;">e</span></h2></div>
+      <div style="border:2px dashed #b1a08d;min-height:200px;display:flex;align-items:center;justify-content:center;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#b1a08d;">Custom component goes here</div>
+    </div>
+  </div>
+
+  <!-- REF MARKER: delete before publishing --><div data-ref style="background:#2b2b2b;color:#e7c866;font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;padding:6px 12px;">Block 21 | Countdown | frame-shape boxes, shared center dots, auto-hides</div>
+  <!-- Deadline lives in the script at the bottom (MOZZ_DEADLINE), written in UTC.
+       Mountain Time: MST = UTC-7, MDT = UTC-6. -->
+  <div data-reveal data-expire style="background:#8ec7b6;color:#2b2b2b;padding:40px 32px;text-align:center;">
+    <div style="text-align:center;"><h2 style="display:inline-block;font-family:'Liberator',serif;font-weight:700;font-size:22px;letter-spacing:.3em;text-transform:uppercase;line-height:1.35;color:#2b2b2b;margin:0 0 22px;padding:0 0 10px 0;border-bottom:2px solid #2b2b2b;">Countdown headlin<span style="letter-spacing:0;">e</span></h2></div>
+    <div style="display:flex;justify-content:center;gap:6px;flex-wrap:nowrap;margin:0 0 24px;">
+      <div style="flex:0 1 80px;min-width:0;position:relative;"><div style="position:relative;"><div style="position:absolute;background:#2b2b2b;top:0;bottom:0;left:13px;right:13px;"></div><div style="position:absolute;background:#2b2b2b;left:0;right:0;top:13px;bottom:13px;"></div><svg viewBox="0 0 194 194" width="14" height="14" style="position:absolute;top:0;left:0;overflow:visible;transform:none;" aria-hidden="true"><path d="M0,194 H75 A119,119 0 0 1 194,75 V0 H195 V195 H0 Z" fill="#2b2b2b"/></svg><svg viewBox="0 0 194 194" width="14" height="14" style="position:absolute;top:0;right:0;overflow:visible;transform:scaleX(-1);" aria-hidden="true"><path d="M0,194 H75 A119,119 0 0 1 194,75 V0 H195 V195 H0 Z" fill="#2b2b2b"/></svg><svg viewBox="0 0 194 194" width="14" height="14" style="position:absolute;bottom:0;left:0;overflow:visible;transform:scaleY(-1);" aria-hidden="true"><path d="M0,194 H75 A119,119 0 0 1 194,75 V0 H195 V195 H0 Z" fill="#2b2b2b"/></svg><svg viewBox="0 0 194 194" width="14" height="14" style="position:absolute;bottom:0;right:0;overflow:visible;transform:scale(-1,-1);" aria-hidden="true"><path d="M0,194 H75 A119,119 0 0 1 194,75 V0 H195 V195 H0 Z" fill="#2b2b2b"/></svg><div style="position:relative;padding:20px 14px;"><div style="color:#e1914a;padding:0 2px;"><div data-cd="d" style="font-family:'Domaine',serif;font-weight:700;font-size:clamp(28px,8vw,42px);line-height:1;">0</div><div style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#ede6dd;margin:6px 0 0;">Days</div></div></div></div><div style="width:6px;height:6px;border-radius:50%;background:#2b2b2b;position:absolute;left:0;top:0;"></div><div style="width:6px;height:6px;border-radius:50%;background:#2b2b2b;position:absolute;left:0;bottom:0;"></div><div style="width:6px;height:6px;border-radius:50%;background:#2b2b2b;position:absolute;left:calc(100% + 0px);top:0;"></div><div style="width:6px;height:6px;border-radius:50%;background:#2b2b2b;position:absolute;left:calc(100% + 0px);bottom:0;"></div></div>
+      <div style="flex:0 1 80px;min-width:0;position:relative;"><div style="position:relative;"><div style="position:absolute;background:#2b2b2b;top:0;bottom:0;left:13px;right:13px;"></div><div style="position:absolute;background:#2b2b2b;left:0;right:0;top:13px;bottom:13px;"></div><svg viewBox="0 0 194 194" width="14" height="14" style="position:absolute;top:0;left:0;overflow:visible;transform:none;" aria-hidden="true"><path d="M0,194 H75 A119,119 0 0 1 194,75 V0 H195 V195 H0 Z" fill="#2b2b2b"/></svg><svg viewBox="0 0 194 194" width="14" height="14" style="position:absolute;top:0;right:0;overflow:visible;transform:scaleX(-1);" aria-hidden="true"><path d="M0,194 H75 A119,119 0 0 1 194,75 V0 H195 V195 H0 Z" fill="#2b2b2b"/></svg><svg viewBox="0 0 194 194" width="14" height="14" style="position:absolute;bottom:0;left:0;overflow:visible;transform:scaleY(-1);" aria-hidden="true"><path d="M0,194 H75 A119,119 0 0 1 194,75 V0 H195 V195 H0 Z" fill="#2b2b2b"/></svg><svg viewBox="0 0 194 194" width="14" height="14" style="position:absolute;bottom:0;right:0;overflow:visible;transform:scale(-1,-1);" aria-hidden="true"><path d="M0,194 H75 A119,119 0 0 1 194,75 V0 H195 V195 H0 Z" fill="#2b2b2b"/></svg><div style="position:relative;padding:20px 14px;"><div style="color:#e1914a;padding:0 2px;"><div data-cd="h" style="font-family:'Domaine',serif;font-weight:700;font-size:clamp(28px,8vw,42px);line-height:1;">0</div><div style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#ede6dd;margin:6px 0 0;">Hours</div></div></div></div><div style="width:6px;height:6px;border-radius:50%;background:#2b2b2b;position:absolute;left:calc(100% + 0px);top:0;"></div><div style="width:6px;height:6px;border-radius:50%;background:#2b2b2b;position:absolute;left:calc(100% + 0px);bottom:0;"></div></div>
+      <div style="flex:0 1 80px;min-width:0;position:relative;"><div style="position:relative;"><div style="position:absolute;background:#2b2b2b;top:0;bottom:0;left:13px;right:13px;"></div><div style="position:absolute;background:#2b2b2b;left:0;right:0;top:13px;bottom:13px;"></div><svg viewBox="0 0 194 194" width="14" height="14" style="position:absolute;top:0;left:0;overflow:visible;transform:none;" aria-hidden="true"><path d="M0,194 H75 A119,119 0 0 1 194,75 V0 H195 V195 H0 Z" fill="#2b2b2b"/></svg><svg viewBox="0 0 194 194" width="14" height="14" style="position:absolute;top:0;right:0;overflow:visible;transform:scaleX(-1);" aria-hidden="true"><path d="M0,194 H75 A119,119 0 0 1 194,75 V0 H195 V195 H0 Z" fill="#2b2b2b"/></svg><svg viewBox="0 0 194 194" width="14" height="14" style="position:absolute;bottom:0;left:0;overflow:visible;transform:scaleY(-1);" aria-hidden="true"><path d="M0,194 H75 A119,119 0 0 1 194,75 V0 H195 V195 H0 Z" fill="#2b2b2b"/></svg><svg viewBox="0 0 194 194" width="14" height="14" style="position:absolute;bottom:0;right:0;overflow:visible;transform:scale(-1,-1);" aria-hidden="true"><path d="M0,194 H75 A119,119 0 0 1 194,75 V0 H195 V195 H0 Z" fill="#2b2b2b"/></svg><div style="position:relative;padding:20px 14px;"><div style="color:#e1914a;padding:0 2px;"><div data-cd="m" style="font-family:'Domaine',serif;font-weight:700;font-size:clamp(28px,8vw,42px);line-height:1;">0</div><div style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#ede6dd;margin:6px 0 0;">Mins</div></div></div></div><div style="width:6px;height:6px;border-radius:50%;background:#2b2b2b;position:absolute;left:calc(100% + 0px);top:0;"></div><div style="width:6px;height:6px;border-radius:50%;background:#2b2b2b;position:absolute;left:calc(100% + 0px);bottom:0;"></div></div>
+      <div style="flex:0 1 80px;min-width:0;position:relative;"><div style="position:relative;"><div style="position:absolute;background:#2b2b2b;top:0;bottom:0;left:13px;right:13px;"></div><div style="position:absolute;background:#2b2b2b;left:0;right:0;top:13px;bottom:13px;"></div><svg viewBox="0 0 194 194" width="14" height="14" style="position:absolute;top:0;left:0;overflow:visible;transform:none;" aria-hidden="true"><path d="M0,194 H75 A119,119 0 0 1 194,75 V0 H195 V195 H0 Z" fill="#2b2b2b"/></svg><svg viewBox="0 0 194 194" width="14" height="14" style="position:absolute;top:0;right:0;overflow:visible;transform:scaleX(-1);" aria-hidden="true"><path d="M0,194 H75 A119,119 0 0 1 194,75 V0 H195 V195 H0 Z" fill="#2b2b2b"/></svg><svg viewBox="0 0 194 194" width="14" height="14" style="position:absolute;bottom:0;left:0;overflow:visible;transform:scaleY(-1);" aria-hidden="true"><path d="M0,194 H75 A119,119 0 0 1 194,75 V0 H195 V195 H0 Z" fill="#2b2b2b"/></svg><svg viewBox="0 0 194 194" width="14" height="14" style="position:absolute;bottom:0;right:0;overflow:visible;transform:scale(-1,-1);" aria-hidden="true"><path d="M0,194 H75 A119,119 0 0 1 194,75 V0 H195 V195 H0 Z" fill="#2b2b2b"/></svg><div style="position:relative;padding:20px 14px;"><div style="color:#e1914a;padding:0 2px;"><div data-cd="s" style="font-family:'Domaine',serif;font-weight:700;font-size:clamp(28px,8vw,42px);line-height:1;">0</div><div style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#ede6dd;margin:6px 0 0;">Secs</div></div></div></div><div style="width:6px;height:6px;border-radius:50%;background:#2b2b2b;position:absolute;right:0;top:0;"></div><div style="width:6px;height:6px;border-radius:50%;background:#2b2b2b;position:absolute;right:0;bottom:0;"></div></div>
+    </div>
+    <a href="#" style="display:inline-block;background:#2b2b2b;color:#ede6dd;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;padding:13px 24px;text-decoration:none;">Primary CTA</a>
+  </div>
+
+  <!-- REF MARKER: delete before publishing --><div data-ref style="background:#2b2b2b;color:#e7c866;font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;padding:6px 12px;">Block 22 | Ribbon (static) | callout bar</div>
+  <a href="#" style="display:block;background:#357568;padding:18px 24px;text-align:center;text-decoration:none;color:#ede6dd;">
+    <span style="font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;">Short callout message&nbsp;&nbsp;|&nbsp;&nbsp;Action text&nbsp;&nbsp;&rarr;</span>
+  </a>
+
+  <!-- REF MARKER: delete before publishing --><div data-ref style="background:#2b2b2b;color:#e7c866;font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;padding:6px 12px;">Block 23 | Sign-off | letter close with XOXO MOZZ graphic</div>
+  <div data-reveal style="padding:44px 40px 36px;text-align:center;">
+    <p style="font-size:16px;line-height:1.7;margin:0 0 14px;">Closing note. One or two sentences that wrap the edition and point to what is next.</p>
+    <div style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;line-height:1.6;margin:0 0 12px;">Until next month,</div>
+    <img src="https://popmenucloud.com/cdn-cgi/image/width=300,height=166,format=auto,fit=scale-down/tdrspvzk/8997822b-3012-4693-8fb1-e869e7c53a5b.png" alt="XOXO, MOZZ" style="height:60px;width:auto;display:block;margin:0 auto;">
+  </div>
+
+  <!-- REF MARKER: delete before publishing --><div data-ref style="background:#2b2b2b;color:#e7c866;font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;padding:6px 12px;">Block 24 | Footer | LOCKED</div>
+  <!-- ============ FOOTER | LOCKED ============ -->
+  <div style="width:100%;overflow:hidden;line-height:0;"><div style="display:flex;flex-wrap:nowrap;"><div style="flex:0 0 40px;width:40px;height:40px;background:transparent;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#8ec7b6;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#e1914a;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#8ec7b6;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:transparent;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#e1914a;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#d84b39;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#85a478;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#d84b39;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#357568;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#8ec7b6;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#357568;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#85a478;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:transparent;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#d84b39;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#e1914a;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:transparent;"></div></div><div style="display:flex;flex-wrap:nowrap;"><div style="flex:0 0 40px;width:40px;height:40px;background:#e1914a;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#85a478;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#357568;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#e1914a;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#85a478;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#357568;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#8ec7b6;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:transparent;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#e1914a;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:transparent;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#d84b39;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#e1914a;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#357568;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#8ec7b6;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#e1914a;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#85a478;"></div><div style="flex:0 0 40px;width:40px;height:40px;background:#8ec7b6;"></div></div></div>
+  <div id="footer" style="padding:40px 32px 44px;text-align:center;">
+    <img src="https://popmenucloud.com/cdn-cgi/image/width=300,height=166,format=auto,fit=scale-down/tdrspvzk/8997822b-3012-4693-8fb1-e869e7c53a5b.png" alt="MOZZ" style="height:60px;width:auto;display:block;margin:0 auto 18px;">
+    <p style="font-size:15px;line-height:1.6;margin:0 0 16px;color:#2b2b2b;">As always, thank you for reading, and thank you for supporting local!</p>
+    <p style="font-size:14px;margin:0;">
+      <a href="https://www.mozzartisanpizza.com/?utm_source=blog&amp;utm_medium=post&amp;utm_campaign=month_year" class="cta-link" target="_blank" style="color:#357568;font-weight:700;text-decoration:none;">mozzartisanpizza.com</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="https://www.instagram.com/mozz.pizza/" class="cta-link" target="_blank" style="color:#357568;font-weight:700;text-decoration:none;">@mozz.pizza</a>
+    </p>
+  </div>
+
+  <!-- Bootstrap: re-runs the engine if PopMenu swaps this page in without running scripts. Never remove. -->
+  <img src="data:," alt="" aria-hidden="true" style="display:none!important;" onerror="(function(im){var r=im.parentNode,M=window.mozzBlog;if(M&&M.v>=1){M.scan();return;}var ss=r.getElementsByTagName('script');for(var i=0;i<ss.length;i++){var n=document.createElement('script');n.text=ss[i].text;document.head.appendChild(n);}})(this)">
+<script>
+/* MOZZ blog engine v1. Survives PopMenu page swaps:
+   1) bootstrap image re-runs this code when PopMenu skips scripts
+   2) versioned global, so the newest pasted code always wins
+   3) every #mozz-blog copy is set up once, and timers clean themselves up
+   4) arch text falls back to flat text if PopMenu strips the SVG */
+(function(){
+  if(window.mozzBlog&&window.mozzBlog.v>=1){window.mozzBlog.scan();return;}
+  var M={v:1};
+  // Countdown deadline, written in UTC. Mountain Time: MST = UTC-7, MDT = UTC-6.
+  M.deadline=new Date('2027-01-01T06:59:00Z').getTime();
+  function pad(n){return n<10?'0'+n:''+n;}
+  M.init=function(root){
+    // Arch fallback: show the flat version if the SVG arch did not survive
+    root.querySelectorAll('[data-arch-fallback]').forEach(function(f){
+      var p=f.previousElementSibling;
+      if(!p||p.tagName.toLowerCase()!=='svg'||!p.querySelector('textPath')){f.style.display='block';}
+    });
+    // Scroll reveal (content stays visible if this never runs)
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='none';io.unobserve(e.target);}});},{threshold:.1});
+      root.querySelectorAll('[data-reveal]').forEach(function(el){el.style.opacity='0';el.style.transform='translateY(18px)';el.style.transition='opacity .7s ease,transform .7s ease';io.observe(el);});
+    }
+    // Ticker: pause on hover, static for reduced motion
+    var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    root.querySelectorAll('[data-track]').forEach(function(t){
+      if(reduce){t.style.animation='none';return;}
+      var bar=t.parentNode;
+      bar.addEventListener('mouseenter',function(){t.style.animationPlayState='paused';});
+      bar.addEventListener('mouseleave',function(){t.style.animationPlayState='running';});
+    });
+    // Countdown, clears itself once this page is gone
+    function tick(){
+      if(!document.documentElement.contains(root)){clearInterval(timer);if(io)io.disconnect();return;}
+      var ms=M.deadline-Date.now();
+      if(ms<=0){root.querySelectorAll('[data-expire]').forEach(function(el){el.style.display='none';});clearInterval(timer);return;}
+      var d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4),s=Math.floor(ms%6e4/1e3);
+      var v={d:''+d,h:pad(h),m:pad(m),s:pad(s)};
+      root.querySelectorAll('[data-cd]').forEach(function(el){el.textContent=v[el.getAttribute('data-cd')];});
+      root.querySelectorAll('[data-cd-short]').forEach(function(el){el.textContent=d+'D '+h+'H '+m+'M';});
+    }
+    var timer=setInterval(tick,1000);tick();
+  };
+  M.scan=function(){
+    var els=document.querySelectorAll('[id="mozz-blog"]');
+    for(var i=0;i<els.length;i++){var el=els[i];if(!el.__mozzInit){el.__mozzInit=true;try{M.init(el);}catch(e){if(window.console)console.log('[mozz]',e);}}}
+  };
+  window.mozzBlog=M; M.scan();
+  // Catch page swaps that bring in a fresh copy without running scripts
+  if(window.MutationObserver&&document.body){var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(M.scan,80);}).observe(document.body,{childList:true,subtree:true});}
+})();
+</script>
+</div>
