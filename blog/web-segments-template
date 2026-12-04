@@ -57,8 +57,6 @@
 @font-face{font-family:'Liberator';src:url('https://popmenucloud.com/tdrspvzk/7383fb9f-4d06-4e66-bc19-af362219c743.woff2') format('woff2');font-weight:700;font-display:swap;}
 @font-face{font-family:'Metric';src:url('https://popmenucloud.com/tdrspvzk/90135802-c908-4270-a299-98e96cbedf8c.woff2') format('woff2');font-weight:400;font-display:swap;}
 @font-face{font-family:'Domaine';src:url('https://cdn.jsdelivr.net/gh/patience-cloud/MOZZ-Fonts@main/DomaineDispNar-Bold.ttf') format('truetype');font-weight:700;font-display:swap;}
-@keyframes floatBob{0%,100%{transform:translateY(-50%) translateY(0);}50%{transform:translateY(-50%) translateY(-8px);}}
-@keyframes pulseGlow{0%,100%{opacity:.13;}50%{opacity:.2;}}
 @keyframes mozzTicker{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
 </style>
 
@@ -79,11 +77,9 @@
     </div>
   </a>
 
-  <!-- REF MARKER: delete before publishing --><div data-ref style="background:#2b2b2b;color:#e7c866;font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;padding:6px 12px;">Block 2 | Header | LOCKED, arched eyebrow + underline</div>
+  <!-- REF MARKER: delete before publishing --><div data-ref style="background:#2b2b2b;color:#e7c866;font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;padding:6px 12px;">Block 2 | Header | LOCKED, arched eyebrow + underline, no pizza graphics</div>
   <!-- ============ HEADER | LOCKED ============ -->
   <div id="hero" style="background:#357568;padding:56px 40px 52px;position:relative;overflow:hidden;text-align:center;">
-    <img src="https://popmenucloud.com/cdn-cgi/image/width=300,height=286,format=auto,fit=scale-down/tdrspvzk/03789d68-dbbf-4489-8a88-c034078b9ca7.png" alt="" style="position:absolute;top:50%;left:-30px;width:clamp(80px,22vw,160px);height:auto;filter:invert(1);opacity:.13;display:block;animation:floatBob 5s ease-in-out infinite,pulseGlow 5s ease-in-out infinite;">
-    <img src="https://popmenucloud.com/cdn-cgi/image/width=300,height=286,format=auto,fit=scale-down/tdrspvzk/03789d68-dbbf-4489-8a88-c034078b9ca7.png" alt="" style="position:absolute;top:50%;right:-30px;width:clamp(80px,22vw,160px);height:auto;filter:invert(1);opacity:.13;display:block;animation:floatBob 5s ease-in-out 2.5s infinite,pulseGlow 5s ease-in-out 2.5s infinite;">
     <svg viewBox="0 0 520 92" width="100%" style="position:relative;max-width:460px;display:block;margin:0 auto 26px;" aria-label="The Inside Slice | Month Year Newsletter">
       <path id="mozzArcHero" d="M30,80 Q260,10 490,80" fill="none"/>
       <text font-family="Metric, sans-serif" font-weight="700" font-size="17" letter-spacing="3" fill="#8ec7b6" text-anchor="middle"><textPath href="#mozzArcHero" startOffset="50%">THE INSIDE SLICE  |  MONTH YEAR NEWSLETTER</textPath></text>
